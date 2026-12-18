@@ -199,10 +199,11 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 			$discount_type = isset( $rd['discount_type'] ) ? $rd['discount_type'] : '';
 			$pro_class     = isset( $proler__['has_pro'] ) && ! $proler__['has_pro'] ? 'wfl-nopro' : '';
 			$ad_display    = isset( $rd['additional_discount_display'] ) ? $rd['additional_discount_display'] : 'table_min';
+
+			$hide_price = isset( $rd['hide_price'] ) && ( '1' === $rd['hide_price'] || $rd['hide_price'] ) ? 'on' : 'off';
 			?>
 			<div class="mpcdp_settings_option proler-option-content" style="display:none;">
 				<div class="mpcdp_settings_section">
-					<div class="mpcdp_settings_section_title"><?php echo __( 'Hide Price or Show Custom Price', 'product-role-rules' ); ?></div>
 					<div class="mpcdp_row">
 						<div class="col-md-6">
 							<div class="mpcdp_option_label"><?php echo __( 'Hide Product Price?', 'product-role-rules' ); ?></div>
@@ -212,11 +213,11 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 						</div>
 						<div class="col-md-6">
 							<?php
-								$checked = isset( $rd['hide_price'] ) && ( '1' === $rd['hide_price'] || $rd['hide_price'] ) ? 'on' : 'off';
+								
 								self::switch_box(
 									__( 'No', 'product-role-rules' ),
 									__( 'Yes', 'product-role-rules' ),
-									$checked,
+									$hide_price,
 									array(
 										'key' => 'hide_price',
 									)
@@ -232,45 +233,30 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 							</div>
 							<textarea
 								name="hide_txt"
-								class="proler-widefat"
+								class="proler-widefat <?php echo 'off' === $hide_price ? esc_attr( 'disabled' ) : ''; ?>"
 								placeholder="<?php echo __( 'Placeholder text', 'product-role-rules' ); ?>"
 								cols="30"><?php echo isset( $rd['hide_txt'] ) ? esc_html( $rd['hide_txt'] ) : ''; ?></textarea>
 						</div>
 					</div>
 				</div>
 				<div class="mpcdp_settings_section">
-					<div class="mpcdp_settings_section_title"><?php echo __( 'Set minimum or maximum product quantity', 'product-role-rules' ); ?></div>
-					<div class="mpcdp_row">
-						<div class="col-md-6">
+					<div class="proler-flex">
+						<div class="proler-label">
 							<?php if ( 'activated' !== $proler__['prostate'] ) : ?>
 								<div class="mpcdp_settings_option_ribbon mpcdp_settings_option_ribbon_new"><?php echo __( 'PRO', 'product-role-rules' ); ?></div>
 							<?php endif; ?>
-							<div class="mpcdp_option_label"><?php echo __( 'Minimum Quantity', 'product-role-rules' ); ?></div>
+							<div class="mpcdp_option_label"><?php echo __( 'Min/Max Quantity Limit', 'product-role-rules' ); ?></div>
 							<div class="settings-desc-txt">
-								<?php echo __( 'Set the minimum product quantity a user must buy.', 'product-role-rules' ); ?>
+								<?php echo __( 'Set the minimum and maximum product quantity limit of each product.', 'product-role-rules' ); ?>
 							</div>
 						</div>
-						<div class="col-md-6">
+						<div class="proler-content">
 							<input type="text" name="min_qty" class="<?php echo esc_attr( $pro_class ); ?>" value="<?php echo isset( $rd['min_qty'] ) ? esc_attr( $rd['min_qty'] ) : ''; ?>" data-protxt="<?php echo __( 'Minimum Quantity Limit', 'product-role-rules' ); ?>">
-						</div>
-					</div>
-					<div class="mpcdp_row">
-						<div class="col-md-6">
-							<?php if ( 'activated' !== $proler__['prostate'] ) : ?>
-								<div class="mpcdp_settings_option_ribbon mpcdp_settings_option_ribbon_new"><?php echo __( 'PRO', 'product-role-rules' ); ?></div>
-							<?php endif; ?>
-							<div class="mpcdp_option_label"><?php echo __( 'Maximum Quantity', 'product-role-rules' ); ?></div>
-							<div class="settings-desc-txt">
-								<?php echo __( 'Set the maximum product quantity a user can buy.', 'product-role-rules' ); ?>
-							</div>
-						</div>
-						<div class="col-md-6">
 							<input type="text" name="max_qty" class="<?php echo esc_attr( $pro_class ); ?>" value="<?php echo isset( $rd['max_qty'] ) ? esc_attr( $rd['max_qty'] ) : ''; ?>" data-protxt="<?php echo __( 'Maximum Quantity Limit', 'product-role-rules' ); ?>">
 						</div>
 					</div>
 				</div>
 				<div class="mpcdp_settings_section">
-					<div class="mpcdp_settings_section_title"><?php echo __( 'Discount Settings', 'product-role-rules' ); ?></div>
 					<div class="mpcdp_row proler-discount">
 						<div class="col-md-6">
 							<div class="mpcdp_option_label"><?php echo __( 'Flat Discount', 'product-role-rules' ); ?></div>
@@ -335,6 +321,8 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 							?>
 						</div>
 					</div>
+				</div>
+				<div class="mpcdp_settings_section">
 					<div class="mpcdp_row proler-row-title">
 						<div class="col-md-12">
 							<?php if ( 'activated' !== $proler__['prostate'] ) : ?>
@@ -390,9 +378,8 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 						</div>
 					</div>
 				</div>
+				<?php if ( 'option_page' === $proler__['which_page'] ) : ?>
 				<div class="mpcdp_settings_section">
-					<div class="mpcdp_settings_section_title"><?php echo __( 'Apply Rule If...', 'product-role-rules' ); ?></div>
-					<?php if ( 'option_page' === $proler__['which_page'] ) : ?>
 					<div class="mpcdp_row">
 						<div class="col-md-6">
 							<div class="mpcdp_option_label"><?php echo __( 'Categories', 'product-role-rules' ); ?></div>
@@ -437,7 +424,9 @@ if ( ! class_exists( 'Proler_Role_Settings' ) ) {
 							</select>
 						</div>
 					</div>
-					<?php endif; ?>
+				</div>
+				<?php endif; ?>
+				<div class="mpcdp_settings_section">
 					<?php
 						$now    = current_time( 'mysql' );
 						$now_dt = new \DateTime( $now );

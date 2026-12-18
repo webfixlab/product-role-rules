@@ -5,6 +5,17 @@
 .notice.notice-warning, .notice.notice-error{
 	display: none;
 }
+
+.pr-item .mpcdp_settings_section {
+	border: 1px solid #e8e8e8;
+	margin-bottom: 20px;
+	padding: 15px;
+	border-radius: 15px;
+	background-color: #fff;
+	box-shadow: 0 0 #0000;
+	box-shadow: 0px 0px 5px #00000014;
+}
+
 .user-role-list ul {
 	background: #fefefe;
 	padding: 15px 20px 9px 15px;
@@ -336,7 +347,7 @@ span.proler-arrow img {
 	margin-bottom:25px
 }
 .mpcdp_option_label{
-    font-size: 16px;
+    font-size: 17px;
     color: #1d2327;
 }
 .proler-option-head .col-md-6:nth-child(2){
@@ -361,15 +372,14 @@ span.proler-arrow img {
 }
 #mpcdp_settings .mpcdp_settings_option_ribbon{
 	display: inline-block;
-    border-radius: 15px;
-    background-color: #e36363; /* #e89d5b */
-    padding: 0 15px;
-    font-size: 0.7em;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    color: #fff;
+	border-radius: 15px;
+	background-color: #dc4d4d;
+	padding: 5px 20px;
+	font-size: 12px;
+	letter-spacing: 1px;
+	margin-bottom: 5px;
+	font-weight: 600;
+	color: #fff;
 }
 #proler_product_data_tab #mpcdp_settings .mpcdp_settings_option_ribbon{
 	padding: 3px 15px;
@@ -443,9 +453,10 @@ span.proler-arrow img {
 #mpcdp_settings .col-md-6 > select{
 	width: 50%;
 }
-#mpcdp_settings input {
+#mpcdp_settings input, #mpcdp_settings textarea{
 	padding: 7px 15px;
     border: 1px solid #dfdfdf;
+	border-radius: 5px;
 }
 
 /* Switch */
@@ -471,13 +482,21 @@ span.proler-arrow img {
 	border: 1px solid rgba(0, 0, 0, 0.2);
 	width: 90px;
 }
+.switch-field .swatch-item:first-child label {
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+.switch-field .swatch-item:last-child label {
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+}
 .switch-field label:hover {
 	cursor: pointer;
 	color: #fff;
 	background: #45494c8a;
 }
 .switch-field input:checked + label {
-	background-color: #45494c;
+	background-color: #3858e9;
 	color: #fff;
 }
 .switch-field .label:first-of-type{
@@ -616,7 +635,7 @@ span.delete-disrange:hover{
 	padding-right: 10px;
 	padding-left: 30px;
 	background: #cbcdcf;
-	color: #ffffff;
+	color: #000000;
 	text-align: right
 }
 .switch-box-wrap > .switch-box > .switch-point.active.switch-on{
@@ -635,11 +654,11 @@ span.delete-disrange:hover{
 }
 .switch-box-wrap > .switch-box > .switch-point.switch-off > .switch-pointer{
 	left: 5px;
-	background: #999f8d;
+	background: #ffffff;
 }
 .switch-box-wrap > .switch-box > .switch-point.switch-on > .switch-pointer{
 	right: 6px;
-	background: #8fc620;
+	background: #a1f100;
 }
 /* Switch Box end */
 .mpcdp_container .mpcdp_row.proler-row-title:not(:last-of-type){
@@ -654,9 +673,6 @@ span.delete-disrange:hover{
     border-bottom: 1px solid #afafaf;
     font-weight: 600;
     color: #9a9a9a;
-}
-.mpcdp_settings_section_title{
-	margin: 50px 0 25px;
 }
 .proler-admin-page-title::after, .mpcdp_settings_section_title:after{
 	content:"";
@@ -806,6 +822,41 @@ span.delete-disrange:hover{
 	flex-direction:column;
 	box-shadow:0 10px 60px #e4e4e4
 }
+
+.proler-inline{
+	display: flex;
+}
+#mpcdp_settings .proler-inline input, #mpcdp_settings .proler-inline select{
+	border: 1px solid #c5c5c5;
+	border-radius: 0;
+	margin: 0;
+}
+#mpcdp_settings .proler-inline input:focus, #mpcdp_settings .proler-inline select:focus{
+	outline: none;
+}
+#mpcdp_settings .proler-inline :first-child{
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+#mpcdp_settings .proler-inline :last-child{
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+	border-left: none;
+	background-color: #e7e7e7;
+}
+
+.proler-flex{
+	display: flex;
+	align-items: center;
+}
+.proler-flex .proler-content{
+	display: inline-flex;
+}
+.proler-flex .proler-content input{
+	width: 50%;
+}
+
+
 @media screen and (max-width: 1600px){
 	#mpcdp_settings{
 		width: 95%;
@@ -1060,5 +1111,11 @@ span.delete-disrange:hover{
 	}
 	.disrange-item select, .disrange-item .disrange-input{
 		margin-bottom: 5px;
+	}
+	#mpcdp_settings .proler-inline *{
+		width: 49%;
+	}
+	.proler-flex{
+		display: block;
 	}
 }

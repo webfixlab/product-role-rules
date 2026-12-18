@@ -213,6 +213,10 @@
 				checkBox.trigger( 'click' );
 				btn.closest( '.col-md-6' ).find( '.prdis-msg' ).toggle( ! checkBox.is( ':checked' ) );
 			}
+
+			if( checkBox && 'hide_price' === checkBox.attr( 'name' ) ){
+				checkBox.closest( '.mpcdp_settings_section' ).find( 'textarea[name="hide_txt"]' ).toggleClass( 'disabled', ! checkBox.is( ':checked' ) );
+			}
 		}
 
 		popupHandler( item ){
